@@ -10,12 +10,26 @@ Record the question ID, model version, search tools, and cost per question. Chec
 
 ## Results
 
-Qwen3.5 9B found the right paper for 1 of 10 questions, and its citation supported its answer for 0 of 10. Every row is in [results.csv](results.csv).
+Same model, same questions, one change: the search tool.
 
-- **Made-up citations:** for OT03 and OT10 it gave DOIs that are not registered to any paper.
-- **Right paper, wrong reading:** for OT07 it found the paper but described the experiment in a way the abstract does not support.
+![Scores for OpenAlex and Exa on the 10 questions](results.png)
 
-This was one run on December 30, 2026, using a 4-bit copy of the model on a local computer with thinking off. It could make up to six tool calls per question with OpenAlex search and PubMed Central full text. The right paper appeared in its search results only once, so search was the main obstacle. Cost counts API fees only.
+| | OpenAlex | Exa |
+|---|---|---|
+| Right paper in search results | 1/10 | 9/10 |
+| Right paper cited | 1/10 | 6/10 |
+| Citation supports the answer | 0/10 | 3/10 |
+| Search cost for all 10 | $0.00 | $0.07 |
+
+Better search fixed most of the finding, but not the reading. Even with Exa, the model cited a different paper for three of the nine questions where the right one was in its results. For OT07 it found the right paper both times and misdescribed the experiment both times.
+
+Every row is in [results.csv](results.csv), and [plot_results.py](plot_results.py) draws the figure.
+
+**Setup:** Qwen3.5 9B (4-bit, thinking off) on a local computer, one run per search tool on December 30, 2026, with up to six tool calls per question. Exa was limited to research papers, with GitHub excluded so it could not find this repository. Exa returns web pages, so DOIs were looked up from the links.
+
+**Marking:** the right paper means the exact reference DOI, so conference versions of the same study (OT02 and OT04 with Exa) do not count. A citation supports an answer only if the cited section backs every part of it.
+
+**Limits:** ten questions and one run per tool make this a small pilot. Costs are API fees only. OpenAlex stayed within its free daily allowance.
 
 ## Scope
 
