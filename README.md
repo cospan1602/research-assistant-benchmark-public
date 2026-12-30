@@ -10,26 +10,28 @@ Record the question ID, model version, search tools, and cost per question. Chec
 
 ## Results
 
-Same model, same questions, one change: the search tool.
+Each step changes one thing: first the search tool, then the model.
 
-![Scores for OpenAlex and Exa on the 10 questions](results.png)
+![Scores for the three runs on the 10 questions](results.png)
 
-| | OpenAlex | Exa |
-|---|---|---|
-| Right paper in search results | 1/10 | 9/10 |
-| Right paper cited | 1/10 | 6/10 |
-| Citation supports the answer | 0/10 | 3/10 |
-| Search cost for all 10 | $0.00 | $0.07 |
+| | Qwen3.5 9B + OpenAlex | Qwen3.5 9B + Exa | Gemma 4 E4B + Exa |
+|---|---|---|---|
+| Right paper in search results | 1/10 | 9/10 | 8/10 |
+| Right paper cited | 1/10 | 6/10 | 6/10 |
+| Citation supports the answer | 0/10 | 3/10 | 5/10 |
+| Search cost for all 10 | $0.00 | $0.07 | $0.07 |
 
-Better search fixed most of the finding, but not the reading. Even with Exa, the model cited a different paper for three of the nine questions where the right one was in its results. For OT07 it found the right paper both times and misdescribed the experiment both times.
+Changing the search tool made the largest difference. Changing the model did not find more papers, and the gap between 3 and 5 supported citations is too small to separate the two models.
+
+A supported citation can still miss the question. Two of Gemma's five (OT02 and OT07) describe the cited paper accurately but do not answer what was asked.
 
 Every row is in [results.csv](results.csv), and [plot_results.py](plot_results.py) draws the figure.
 
-**Setup:** Qwen3.5 9B (4-bit, thinking off) on a local computer, one run per search tool on December 30, 2026, with up to six tool calls per question. Exa was limited to research papers, with GitHub excluded so it could not find this repository. Exa returns web pages, so DOIs were looked up from the links.
+**Setup:** Both models ran on a local computer (4-bit, thinking off), one run per setup on December 30, 2026, with up to six tool calls per question. Exa was limited to research papers, with GitHub excluded so it could not find this repository. Exa returns web pages, so DOIs were looked up from the links.
 
-**Marking:** the right paper means the exact reference DOI, so conference versions of the same study (OT02 and OT04 with Exa) do not count. A citation supports an answer only if the cited section backs every part of it.
+**Marking:** The right paper means the exact reference DOI, so conference versions of the same study (such as OT02 and OT04 for Qwen with Exa) do not count. A citation supports an answer only if the cited section backs every part of it.
 
-**Limits:** ten questions and one run per tool make this a small pilot. Costs are API fees only. OpenAlex stayed within its free daily allowance.
+**Limits:** Ten questions and one run per setup make this a small pilot. Costs are API fees only. OpenAlex stayed within its free daily allowance.
 
 ## Scope
 
