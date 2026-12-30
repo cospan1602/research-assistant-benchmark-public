@@ -33,6 +33,17 @@ Every row is in [results.csv](results.csv), and [plot_results.py](plot_results.p
 
 **Limits:** Ten questions and one run per setup make this a small pilot. Costs are API fees only. OpenAlex stayed within its free daily allowance.
 
+## Run it
+
+[run_benchmark.py](run_benchmark.py) needs Python 3.10+ and [Ollama](https://ollama.com), with no other packages. Exa search also needs a key in `EXA_API_KEY`.
+
+```
+ollama pull qwen3.5:9b
+python run_benchmark.py --model qwen3.5:9b --search openalex --out answers.jsonl
+```
+
+It saves each answer with the full search transcript. Marking is done by hand.
+
 ## Scope
 
-The public pilot contains the questions and model results. The reference answers are held separately.
+The public pilot contains the questions, model results and run script. The reference answers are held separately.
