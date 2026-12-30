@@ -1,0 +1,11 @@
+id,question
+OT01,"In the tracking experiments that varied sudden gaps from 150 to 900 ms, did people recover targets better at their last seen locations or farther along their predicted paths?"
+OT02,"When all tracked objects briefly vanished, how did simultaneous disappearance compare with staggered disappearance, and what happened when the researchers added occlusion cues?"
+OT03,"In a study that varied the width of a cover around the display edges, Experiment 2 manipulated tracking load. How did the cover affect performance at low versus high load?"
+OT04,"In a two-experiment study proposing a tracking model without object indexes, above what target count did people become less accurate at identifying objects than at tracking them?"
+OT05,"In the two fMRI experiments comparing tracking of identical versus individually recognizable targets, which regions increased their functional connectivity with lateral temporal cortex during identity tracking?"
+OT06,"When researchers experimentally swapped the identities of tracked targets versus distractors, which two dorsal attention regions showed greater fMRI activation for target swaps?"
+OT07,How did a monkey inferotemporal recording study make the same object emerging from behind a screen either expected or unexpected while keeping the reveal visually identical?
+OT08,"In the human MEG study that trained position classifiers on unpredictable flashes around a circle, which quadrant did the 120 and 160 ms classifiers favor after an object disappeared for good?"
+OT09,"In the EEG study with three rotating-wedge occluder sizes, what distinguished hiding from disappearance around 200 ms, and did the authors find sustained position tracking?"
+OT10,"When people watched a pedestrian walk behind an obstruction in natural scenes, which EEG rhythm carried information about the hidden walker’s direction, and was the same information evident in time-locked broadband activity?"
